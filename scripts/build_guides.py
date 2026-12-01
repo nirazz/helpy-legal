@@ -111,7 +111,9 @@ def head(lang, title, description, en_path, he_path, ld):
 <link rel="alternate" hreflang="x-default" href="{SITE}{en_path}">
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(description)}">
-<meta property="og:image" content="{SITE}/helpy-icon-2026.png">
+<meta property="og:image" content="{SITE}/share-{lang}-2026.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:type" content="article">
 <meta property="og:url" content="{SITE}{canon}">
 <link rel="icon" href="/helpy-icon-2026.png">
