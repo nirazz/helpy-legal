@@ -111,11 +111,11 @@ def head(lang, title, description, en_path, he_path, ld):
 <link rel="alternate" hreflang="x-default" href="{SITE}{en_path}">
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(description)}">
-<meta property="og:image" content="{SITE}/app-icon-512.png">
+<meta property="og:image" content="{SITE}/helpy-icon-2026.png">
 <meta property="og:type" content="article">
 <meta property="og:url" content="{SITE}{canon}">
-<link rel="icon" href="/app-icon-512.png">
-<link rel="apple-touch-icon" href="/app-icon-512.png">
+<link rel="icon" href="/helpy-icon-2026.png">
+<link rel="apple-touch-icon" href="/helpy-icon-2026.png">
 <link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="/help/guide.css">
 {lds}
@@ -127,7 +127,7 @@ def head(lang, title, description, en_path, he_path, ld):
 def topbar(lang, en_path, he_path):
     t = T[lang]
     other_path, other_lang = (en_path, "en") if lang == "he" else (he_path, "he")
-    return (f'<header class="top"><a class="brand" href="{t["home"]}"><img src="/app-icon-512.png" alt="" width="32" height="32">Helpy</a>'
+    return (f'<header class="top"><a class="brand" href="{t["home"]}"><img src="/helpy-icon-2026.png" alt="" width="32" height="32">Helpy</a>'
             f'<a class="lang" href="{other_path}" lang="{other_lang}" hreflang="{other_lang}">{t["other"]}</a></header>\n')
 
 
