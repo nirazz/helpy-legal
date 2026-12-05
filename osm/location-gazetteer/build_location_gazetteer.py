@@ -129,7 +129,7 @@ def main(places_path, bounds_path):
         if not name:
             continue
         in_il = inside(israel, lng, lat)
-        # outside Israel: only Israeli communities in Judea and Samaria (Nir, 4.12 -
+        # outside Israel: only Israeli communities in Judea and Samaria (product decision -
         # Palestinian Authority towns stay out of the fallback). OSM's local `name` tells
         # them apart: Hebrew for אריאל / אפרת / עפרה, Arabic for رام الله / طولكرم, even
         # when the latter carry a name:he. Gaza is outside the polygon either way.
