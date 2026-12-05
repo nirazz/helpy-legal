@@ -1,0 +1,4 @@
+[out:json][timeout:300][bbox:29.45,34.2,33.40,35.92];
+( rel[boundary=administrative][admin_level=8][name];
+  rel[boundary=administrative][admin_level=2]["ISO3166-1"~"^(IL|PS)$"]; );
+out geom;
