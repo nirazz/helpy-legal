@@ -57,7 +57,8 @@
         if (state === 'ask') { go.textContent = c.ask[2]; go.classList.remove('hidden'); }
         else { go.classList.add('hidden'); }
       }
-      var token = new URLSearchParams(location.search).get('t') || '';
+      // The function redirects with #t= (a fragment never reaches a server log); ?t= also works.
+      var token = new URLSearchParams(location.hash.slice(1)).get('t') || new URLSearchParams(location.search).get('t') || '';
       if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(token)) { show('fail'); return; }
       show('ask');
       go.addEventListener('click', function () {
