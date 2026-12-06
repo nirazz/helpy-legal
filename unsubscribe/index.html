@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <script>if(location.protocol==='http:'&&location.hostname!=='localhost'){location.replace('https:'+location.href.slice(5));}</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Reached only from the unsubscribe link in an owner email: never indexed -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Helpy - הסרה מהמיילים</title>
+  <link rel="icon" href="/helpy-icon-2026.png">
+  <link rel="stylesheet" href="/fonts/fonts.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Heebo', -apple-system, BlinkMacSystemFont, sans-serif; color: #1d1d1f; background: #fafafa; -webkit-font-smoothing: antialiased; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 32px 20px; }
+    .card { background: #fff; border: 1px solid #f0f0f0; border-radius: 24px; padding: 40px 28px; max-width: 420px; width: 100%; text-align: center; box-shadow: 0 12px 40px rgba(63,43,110,0.08); }
+    .mark { font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: #3F2B6E; margin-bottom: 20px; }
+    h1 { font-size: 24px; font-weight: 700; margin-bottom: 12px; }
+    p { font-size: 15px; line-height: 1.7; color: #424245; margin-bottom: 24px; }
+    button { font: inherit; font-size: 16px; font-weight: 600; color: #fff; background: #3F2B6E; border: 0; border-radius: 14px; padding: 14px 28px; min-height: 48px; width: 100%; cursor: pointer; }
+    button:disabled { opacity: 0.6; cursor: default; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="mark">HELPY</div>
+    <h1 id="title"></h1>
+    <p id="text"></p>
+    <button id="go" type="button" class="hidden"></button>
+  </main>
+  <script>
+    (function () {
+      var COPY = {
+        he: {
+          ask: ['הסרה מהמיילים', 'שלחנו לך מייל כי ההתראות של Helpy כבויות אצלך ומישהו פנה לפוסט שלך. אפשר להפסיק את המיילים האלה כאן.', 'להפסיק את המיילים'],
+          done: ['הוסרת מהמיילים', 'לא נשלח לך יותר מיילים כאלה. כדי לדעת על פניות לפוסט שלך, אפשר להפעיל התראות באפליקציה.'],
+          fail: ['משהו השתבש', 'אפשר להשיב למייל שקיבלת עם המילה הסר, ונטפל בזה.'],
+          busy: 'רגע...'
+        },
+        en: {
+          ask: ['Stop these emails', 'We emailed you because Helpy notifications are off on your phone and a neighbor reached out about your post. You can stop these emails here.', 'Stop these emails'],
+          done: ['You are unsubscribed', 'We will not send you these emails again. To hear about replies to your post, turn on notifications in the app.'],
+          fail: ['Something went wrong', 'Reply to the email with the word unsubscribe and we will take care of it.'],
+          busy: 'One moment...'
+        }
+      };
+      var lang = /^he|^iw/i.test(navigator.language || '') ? 'he' : 'en';
+      var c = COPY[lang];
+      if (lang === 'en') { document.documentElement.lang = 'en'; document.documentElement.dir = 'ltr'; }
+      var title = document.getElementById('title');
+      var text = document.getElementById('text');
+      var go = document.getElementById('go');
+      function show(state) {
+        title.textContent = c[state][0];
+        text.textContent = c[state][1];
+        if (state === 'ask') { go.textContent = c.ask[2]; go.classList.remove('hidden'); }
+        else { go.classList.add('hidden'); }
+      }
+      var token = new URLSearchParams(location.search).get('t') || '';
+      if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(token)) { show('fail'); return; }
+      show('ask');
+      go.addEventListener('click', function () {
+        go.disabled = true;
+        go.textContent = c.busy;
+        fetch('https://lwomstzzmyegpbidibfm.supabase.co/functions/v1/email-unsubscribe?t=' + encodeURIComponent(token), {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ source: 'link' })
+        }).then(function (r) { show(r.ok ? 'done' : 'fail'); })
+          .catch(function () { show('fail'); });
+      });
+    })();
+  </script>
+</body>
+</html>
